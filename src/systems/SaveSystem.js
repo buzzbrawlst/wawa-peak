@@ -1,0 +1,1 @@
+export class SaveSystem{constructor(){this.key='wawa-snow-save-v1';try{this.data=JSON.parse(localStorage.getItem(this.key)||'{}');}catch{this.data={};}}flush(){try{localStorage.setItem(this.key,JSON.stringify(this.data));}catch{}}}

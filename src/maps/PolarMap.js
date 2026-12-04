@@ -1,4 +1,2 @@
-import {MapBase} from './MapBase.js';
-export class PolarMap extends MapBase{
- constructor(scene){super(scene,{kind:'polar',sky:'#91b9d2',snow:'#e9f7ff',baseHeight:13,trees:'#54707a',peaks:['#d9eaf3','#b6d0df'],extraRails:[[-18,-55,32,-.12],[20,-67,35,.1],[0,-85,40,0]]});}
-}
+import { WorldBase } from './WorldBase.js';
+export const PolarMap={name:'POLAR FRONTIER',sky:0x719bb5,fog:0x8aafc2,fogFar:1900,create(scene){return new WorldBase(scene,{bound:1100,seed:91,snow:0xf2f8ff});}};

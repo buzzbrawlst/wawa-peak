@@ -1,10 +1,17 @@
-import {Game} from './game.js';import {loadSave,save,addFlakes} from './systems/save.js';import {Wardrobe} from './systems/wardrobe.js';
-const $=id=>document.getElementById(id);let game,store=loadSave(),wardrobe,timer=0;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200);};window.toast=toast;window.updateCoins=()=>{$('coins').textContent='❄ '+store.flakes.toLocaleString()+' FLAKES';};
-function start(){if(!game)return;['main-menu','pause-menu','wardrobe','controls-modal'].forEach(id=>$(id).classList.add('hidden'));$('hud').classList.remove('hidden');game.running=true;game.reset();game.renderer.domElement.focus();}
-function menu(){if(game)game.running=false;['pause-menu','wardrobe','controls-modal','hud'].forEach(id=>$(id).classList.add('hidden'));$('main-menu').classList.remove('hidden');}
-function pause(force){if(!game||!$('main-menu').classList.contains('hidden'))return;const p=force??$('pause-menu').classList.contains('hidden');$('pause-menu').classList.toggle('hidden',!p);game.running=!p;}
-function openWardrobe(){if(game)game.running=false;wardrobe.open();}function closeWardrobe(){wardrobe.close();if(game&&$('main-menu').classList.contains('hidden')&&$('pause-menu').classList.contains('hidden'))game.running=true;}
-window.wawaTogglePause=pause;
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.map){document.querySelectorAll('.map-button').forEach(x=>x.classList.toggle('selected',x===b));game?.loadMap(b.dataset.map);return;}if(b.dataset.category){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));wardrobe.category=b.dataset.category;wardrobe.selected=null;wardrobe.render();return;}switch(b.id){case'play-btn':start();break;case'wardrobe-btn':openWardrobe();break;case'controls-btn':$('controls-modal').classList.remove('hidden');break;case'close-controls':$('controls-modal').classList.add('hidden');break;case'close-wardrobe':closeWardrobe();break;case'pause-btn':pause();break;case'resume-btn':pause(false);break;case'leave-btn':menu();break;}});
-try{game=new Game($('game'));wardrobe=new Wardrobe(game,store);for(const[c,id]of Object.entries(store.equipped)){const item=wardrobe.getItem(c,id);if(item)game.setCosmetic(c,item);}game.loadMap('alpine');}catch(e){console.error(e);toast('3D ENGINE FAILED TO LOAD — REFRESH AND CHECK WEBGL');}
-window.updateCoins();setInterval(()=>{if(!game?.running)return;timer++;store.totalSeconds++;if(timer>=1800){timer=0;addFlakes(store,150);window.updateCoins();toast('+150 FLAKES · 30 MINUTES RIDDEN');}if(timer%15===0)save(store);},1000);addEventListener('beforeunload',()=>save(store));
+import * as THREE from 'three';
+import { Game } from './game/Game.js';
+import { getWorld } from './maps/index.js';
+import { SaveSystem } from './systems/SaveSystem.js';
+const canvas=document.querySelector('#game-canvas'),menu=document.querySelector('#menu'),hud=document.querySelector('#hud'),pauseScreen=document.querySelector('#pause-screen'),loading=document.querySelector('#loading');
+const save=new SaveSystem();let game=null,selected='alpine';
+const showNotice=(message)=>{const el=document.querySelector('#notice');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)};
+async function start(){loading.classList.remove('hidden');try{if(game)game.dispose();const world=getWorld(selected);game=new Game({canvas,world,save,onSpeed:v=>document.querySelector('#speed').textContent=Math.round(v*3.6)+' KM/H',onPause:pause,onNotice:showNotice});menu.classList.add('hidden');pauseScreen.classList.add('hidden');hud.classList.remove('hidden');document.querySelector('#world-name').textContent=world.name;await game.start();}catch(e){console.error(e);showNotice('Could not load the 3D world. Refresh and try again.');menu.classList.remove('hidden');hud.classList.add('hidden');}finally{loading.classList.add('hidden');}}
+function pause(){if(!game)return;game.setPaused(true);pauseScreen.classList.remove('hidden');}
+function resume(){if(!game)return;pauseScreen.classList.add('hidden');game.setPaused(false);}
+document.querySelector('#map-select').addEventListener('change',e=>selected=e.target.value);
+document.querySelector('#play').addEventListener('click',start);
+document.querySelector('#pause').addEventListener('click',pause);
+document.querySelector('#resume').addEventListener('click',resume);
+document.querySelector('#main-menu').addEventListener('click',()=>{if(game){game.dispose();game=null;}pauseScreen.classList.add('hidden');hud.classList.add('hidden');menu.classList.remove('hidden');});
+window.addEventListener('keydown',e=>{if(e.code==='Escape'&&game){if(game.paused)resume();else pause();}});
+window.addEventListener('beforeunload',()=>save.flush());

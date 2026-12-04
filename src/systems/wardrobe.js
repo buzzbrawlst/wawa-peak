@@ -1,9 +1,0 @@
-import {COSMETICS} from '../config.js';import {save} from './save.js';
-export class Wardrobe{
- constructor(game,store){this.game=game;this.store=store;this.category='board';this.selected=null;document.getElementById('buy-equip-btn').addEventListener('click',()=>this.buyEquip());}
- getItem(c,id){return(COSMETICS[c]||[]).find(x=>x.id===id)||null;}
- open(){document.getElementById('wardrobe').classList.remove('hidden');this.render();}
- close(){document.getElementById('wardrobe').classList.add('hidden');}
- render(){const grid=document.getElementById('item-grid');grid.innerHTML='';for(const item of COSMETICS[this.category]){const owned=this.store.owned[this.category].includes(item.id),b=document.createElement('button');b.innerHTML='<strong>'+item.name+'</strong><small>'+(owned?(this.store.equipped[this.category]===item.id?'EQUIPPED':'OWNED'):'❄ '+item.price+' FLAKES')+'</small>';b.addEventListener('click',()=>{this.selected=item;this.render();});grid.append(b);}const item=this.selected;document.getElementById('item-description').textContent=item?item.desc:'Select an item to preview it.';const btn=document.getElementById('buy-equip-btn');btn.disabled=!item;if(item){const owned=this.store.owned[this.category].includes(item.id);btn.textContent=owned?'EQUIP':'BUY · '+item.price+' FLAKES';this.game.setCosmetic(this.category,item);}}
- buyEquip(){const item=this.selected;if(!item)return;const owned=this.store.owned[this.category].includes(item.id);if(!owned){if(this.store.flakes<item.price){window.toast('NOT ENOUGH FLAKES');return;}this.store.flakes-=item.price;this.store.owned[this.category].push(item.id);}this.store.equipped[this.category]=item.id;save(this.store);this.game.setCosmetic(this.category,item);this.render();window.updateCoins();}
-}

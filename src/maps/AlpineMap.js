@@ -1,4 +1,2 @@
-import {MapBase} from './MapBase.js';
-export class AlpineMap extends MapBase{
- constructor(scene){super(scene,{kind:'alpine',sky:'#9dcbe3',snow:'#e3f1f5',baseHeight:8,trees:'#315d62',peaks:['#d9e8ee','#aec9d7']});}
-}
+import { WorldBase } from './WorldBase.js';
+export const AlpineMap={name:'ALPINE WILDS',sky:0x9acbe3,fog:0xa9d2e5,fogFar:2100,create(scene){return new WorldBase(scene,{bound:950,seed:14,snow:0xeaf3f6});}};
