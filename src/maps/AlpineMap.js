@@ -1,2 +1,4 @@
 import { WorldBase } from './WorldBase.js';
-export const AlpineMap={name:'ALPINE WILDS',sky:0x9acbe3,fog:0xa9d2e5,fogFar:2100,create(scene){return new WorldBase(scene,{bound:950,seed:14,snow:0xeaf3f6});}};
+export class AlpineMap extends WorldBase{
+ constructor(){super(null,{name:'ALPINE WILDS',bound:1700,seed:41,sky:0x9bc8df,fog:0xb8d7e5,fogFar:2900,snow:0xf0f7fa,scale:1.2})}
+}

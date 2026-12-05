@@ -1,27 +1,31 @@
-# WAWA SNOW
+# WAWA SNOW — Mountain Freeplay
 
-A browser-based mountain freeplay prototype built with Three.js.
+A browser-based 3D snowboard exploration game built with Three.js and Vite.
 
-## Run
-
-Open the repository with GitHub Pages, or run locally with a static server (for example, `npx vite --host`). Three.js is loaded from jsDelivr, so the first launch needs an internet connection.
-
-## Project layout
-
-- `index.html` — application shell and menu screens
-- `styles/main.css` — interface styling
-- `src/main.js` — app lifecycle and UI wiring
-- `src/game/Game.js` — renderer, scene, loop and world lifecycle
-- `src/player/WawaCharacter.js` — procedural humanoid Wawa dog character and animation rig
-- `src/player/PlayerController.js` — movement, carving and jump physics
-- `src/maps/WorldBase.js` — procedural large-scale mountain, terrain, forest and landmarks
-- `src/maps/AlpineMap.js`, `PolarMap.js` — separate world definitions
-- `src/systems` — input, camera and save helpers
+## Run locally
+```bash
+npm install
+npm run dev
+```
+Open the local URL printed by Vite. Production build: `npm run build`.
 
 ## Controls
+- W / S — accelerate / brake
+- A / D — carve
+- Space — jump
+- Shift — boost
+- Mouse drag — orbit camera
+- Mouse wheel — camera distance
+- Esc — pause
 
-WASD / arrows to move, Space to jump, Shift to boost, drag the mouse to orbit the camera, Esc to pause. Q/E adjust camera orbit.
+## Project layout
+- `src/main.js` — menu, HUD and game boot
+- `src/game/Game.js` — renderer and game loop
+- `src/player/` — Wawa character and movement
+- `src/maps/` — separate Alpine and Polar worlds
+- `src/systems/` — input, camera and save systems
+- `styles/main.css` — interface styling
 
-## Notes
+Three.js is a declared production dependency in `package.json`. Run `npm install` before `npm run dev` or `npm run build`; this resolves Vite's bare-module import for `three`.
 
-The worlds are generated from code and use instanced trees to keep draw calls lower. The terrain is a large procedural playground, not a hand-authored commercial-scale simulation. Character animation is procedural and the model is built from Three.js geometry; replace it with a skinned GLB model and motion-captured clips for higher fidelity. No paid assets are required.
+The worlds use procedural geometry, instanced forest props, directional lighting, fog and shadow maps. Map scale is intentionally expansive; actual frame rate depends on the player's GPU and browser.

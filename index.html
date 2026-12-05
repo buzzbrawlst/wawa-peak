@@ -1,9 +1,27 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07131e"><title>WAWA SNOW — Mountain Freeplay</title><link rel="stylesheet" href="./styles/main.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script></head>
-<body><canvas id="game-canvas"></canvas>
-<div id="menu" class="screen"><div class="menu-shade"></div><header><div class="brand">WAWA<span>SNOW</span></div><div class="top-tag">MOUNTAIN FREEPLAY · EARLY ACCESS</div></header><main class="menu-main"><p class="eyebrow">YOUR MOUNTAIN. YOUR RULES.</p><h1>FIND YOUR<br><em>OWN LINE.</em></h1><p class="intro">Explore a huge alpine playground. Ride, roam, discover hidden spots and make the mountain yours.</p><div class="map-picker"><label for="map-select">CHOOSE YOUR WORLD</label><select id="map-select"><option value="alpine">ALPINE WILDS — Vast resort valley</option><option value="polar">POLAR FRONTIER — Frozen wilderness</option></select></div><button id="play" class="primary">DROP INTO FREEPLAY <span>↗</span></button><div class="menu-foot">WASD MOVE · SPACE JUMP · MOUSE LOOK · ESC PAUSE</div></main><aside class="menu-side"><div class="side-line"></div><span>01 / OPEN WORLD</span><span>02 / WAWA CHARACTER</span><span>03 / PURE FREEPLAY</span></aside></div>
-<div id="hud" class="hidden"><div class="hud-brand">WAWA<span>SNOW</span></div><div class="hud-center"><b id="world-name">ALPINE WILDS</b><span id="speed">0 KM/H</span></div><button id="pause" class="hud-button">Ⅱ</button><div class="hud-bottom"><span>WASD MOVE</span><span>SPACE JUMP</span><span>SHIFT BOOST</span><span>DRAG MOUSE LOOK</span><span>ESC PAUSE</span></div></div>
-<div id="pause-screen" class="screen hidden"><div class="pause-card"><p class="eyebrow">TAKE YOUR TIME</p><h2>PAUSED</h2><button id="resume" class="primary">BACK TO THE MOUNTAIN</button><button id="main-menu" class="secondary">MAIN MENU</button></div></div>
-<div id="loading" class="loading hidden">BUILDING THE MOUNTAIN…</div><div id="notice" class="notice"></div>
-<script type="module" src="./src/main.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07131e">
+  <meta name="description" content="WAWA SNOW — a huge alpine freeplay mountain.">
+  <title>WAWA SNOW — Mountain Freeplay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <canvas id="game-canvas" aria-label="Wawa Snow 3D game"></canvas>
+  <div id="menu" class="screen">
+    <div class="menu-shade"></div><header><div class="brand">WAWA<span>SNOW</span></div><div class="top-tag">MOUNTAIN FREEPLAY <i>●</i> EARLY ACCESS</div></header>
+    <main class="menu-main"><p class="eyebrow">YOUR MOUNTAIN. YOUR RULES.</p><h1>FIND YOUR<br><em>OWN LINE.</em></h1>
+      <p class="intro">A massive alpine playground. Ride deep powder, carve through forests, find hidden peaks and explore at your own pace.</p>
+      <div class="map-picker"><label for="map-select">CHOOSE YOUR WORLD</label><select id="map-select"><option value="alpine">ALPINE WILDS — Vast resort valley</option><option value="polar">POLAR FRONTIER — Frozen wilderness</option></select></div>
+      <button id="play" class="primary">DROP INTO FREEPLAY <span>↗</span></button>
+      <div class="menu-foot">WASD MOVE · SPACE JUMP · SHIFT BOOST · MOUSE LOOK</div>
+    </main><aside class="menu-side"><div class="side-line"></div><span>01 / OPEN WORLD</span><span>02 / HUMANOID WAWA</span><span>03 / FREEPLAY FOREVER</span></aside>
+  </div>
+  <div id="hud" class="hidden"><div class="hud-brand">WAWA<span>SNOW</span></div><div class="hud-center"><b id="world-name">ALPINE WILDS</b><span id="speed">0 KM/H</span></div><button id="pause" class="hud-button" aria-label="Pause">Ⅱ</button><div class="hud-bottom"><span>WASD MOVE</span><span>SPACE JUMP</span><span>SHIFT BOOST</span><span>DRAG TO LOOK</span><span>ESC PAUSE</span></div></div>
+  <div id="pause-screen" class="screen hidden"><div class="pause-card"><p class="eyebrow">TAKE YOUR TIME</p><h2>PAUSED</h2><button id="resume" class="primary">BACK TO THE MOUNTAIN</button><button id="main-menu" class="secondary">MAIN MENU</button></div></div>
+  <div id="loading" class="loading hidden"><span class="loader"></span> BUILDING THE MOUNTAIN…</div><div id="notice" class="notice"></div>
+  <script type="module" src="./src/main.js"></script>
+</body></html>
